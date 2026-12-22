@@ -10,6 +10,9 @@ if ! diff -r .agents/skills .claude/skills; then
   exit 1
 fi
 
+echo "==> 비밀값 검사"
+./scripts/check-secrets.sh
+
 echo "==> gofmt"
 unformatted=$(gofmt -l .)
 if [ -n "$unformatted" ]; then
@@ -25,4 +28,7 @@ go test -race ./...
 echo "==> go build"
 go build -o bin/toa ./cmd/toa
 
+if [ -z "${CI-}" ] && [ "$(git config core.hooksPath || true)" != ".githooks" ]; then
+  echo "참고: git 훅이 꺼져 있습니다. ./scripts/setup.sh를 한 번 실행해 주세요."
+fi
 echo "검증을 모두 통과했습니다."

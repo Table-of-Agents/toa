@@ -31,7 +31,13 @@ curl http://127.0.0.1:8080/healthz
 
 ## 개발
 
-포맷, 정적 분석, 테스트, 빌드를 한 번에 확인합니다.
+레포를 받은 뒤 한 번 실행해 git 훅을 켭니다.
+
+```bash
+./scripts/setup.sh
+```
+
+비밀값, 포맷, 정적 분석, 테스트, 빌드를 한 번에 확인합니다.
 
 ```bash
 ./scripts/verify.sh
@@ -45,7 +51,8 @@ curl http://127.0.0.1:8080/healthz
 cmd/toa/          서버 실행 진입점
 internal/server/  HTTP 라우팅과 핸들러
 docs/             공개 문서
-scripts/          검증과 스킬 동기화
+scripts/          설정, 검증, 스킬 동기화
+.githooks/        커밋·푸시 전 확인
 .agents/skills/   Codex 스킬(원본)
 .claude/skills/   Claude Code 스킬(복사본)
 ```

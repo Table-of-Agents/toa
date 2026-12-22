@@ -1,0 +1,32 @@
+name: 버그
+description: 기대와 다르게 동작하는 문제
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 공개 레포입니다. 로그에서 비밀값과 개인 정보를 지워 주세요.
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 동작
+      description: 오류 메시지와 로그를 포함해 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 동작
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법
+      value: "1. "
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 환경
+      description: 커밋 해시, OS, Go 버전, 사용한 에이전트

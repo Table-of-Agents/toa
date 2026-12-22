@@ -31,17 +31,23 @@ curl http://127.0.0.1:8080/healthz
 
 ## 개발
 
+포맷, 정적 분석, 테스트, 빌드를 한 번에 확인합니다.
+
 ```bash
-go vet ./...
-go test ./...
-go build -o bin/toa ./cmd/toa
+./scripts/verify.sh
 ```
+
+작업 전에 [팀 그라운드 규칙](CONTRIBUTING.md)을 읽어 주세요. AI 에이전트는 [AGENTS.md](AGENTS.md)에서 시작합니다.
 
 ## 구조
 
 ```text
 cmd/toa/          서버 실행 진입점
 internal/server/  HTTP 라우팅과 핸들러
+docs/             공개 문서
+scripts/          검증과 스킬 동기화
+.agents/skills/   Codex 스킬(원본)
+.claude/skills/   Claude Code 스킬(복사본)
 ```
 
 ## 라이선스

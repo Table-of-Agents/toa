@@ -51,6 +51,7 @@ curl http://127.0.0.1:8080/healthz
 cmd/toa/          서버 실행 진입점
 internal/server/  HTTP 라우팅과 핸들러
 docs/             공개 문서
+specs/            도메인별 동작 명세
 scripts/          설정, 검증, 스킬 동기화
 .githooks/        커밋·푸시 전 확인
 .agents/skills/   Codex 스킬(원본)

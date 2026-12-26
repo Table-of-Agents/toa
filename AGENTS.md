@@ -18,6 +18,7 @@
 1. **훅**: `git config core.hooksPath`가 `.githooks`가 아니면 `./scripts/setup.sh`를 실행합니다.
 2. **이슈**: 기능 추가나 버그 수정이면 관련 이슈를 찾습니다. 없으면 `toa-issue`로 초안을 보여주고 등록할지 묻습니다. 사용자가 이슈 없이 진행하자고 하면 그대로 진행하고, PR에 `이슈 없음: 이유`를 적습니다. 문서, 설정, 테스트, 리팩터링은 이슈 없이 바로 시작해도 됩니다.
 3. **브랜치**: `main`이나 `dev`에 있으면 최신 `origin/dev`에서 새 브랜치를 만듭니다. 이미 작업 브랜치면 그대로 씁니다.
+4. **명세**: 관찰 가능한 동작이 바뀌면 [specs/README.md](specs/README.md)의 라우팅 표에서 관련 파일을 찾아, 이슈가 가리키는 섹션만 읽고 명세부터 고칩니다.
 
 훅이나 CI가 막으면 메시지대로 고칩니다. `--no-verify` 등으로 우회하지 않습니다.
 
@@ -26,6 +27,7 @@
 | 상황 | 읽을 것 |
 |---|---|
 | 프로젝트의 목적, 용어, 바꾸면 안 되는 원칙 | [docs/context.md](docs/context.md) |
+| 기능이 지금 어떻게 동작해야 하는지 | [specs/README.md](specs/README.md)의 라우팅 표 → 해당 파일 |
 | 이슈, 브랜치, 커밋, PR, 리뷰 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 실행 방법과 폴더 구조 | [README.md](README.md) |
 | 상세 기획·설계, 티켓 | 비공개 레포 `toa-docs`의 `README.md` (보통 `../toa-docs`) |
@@ -39,6 +41,8 @@
 | `toa-issue` | 이슈 초안을 작성할 때 |
 | `toa-verify` | 작업 완료를 보고하거나 커밋하기 전 |
 | `toa-review` | PR을 올리기 전, 또는 변경 사항 리뷰를 요청받았을 때 |
+| `toa-report` | 이슈 작업의 Draft PR을 올린 직후 (크기 M 이상, 또는 명세가 바뀐 버그 수정) |
+| `toa-deck` | HTML 슬라이드 자료를 만들 때. `toa-report`가 사용 |
 
 호출: Claude Code는 `/toa-review`, Codex는 `$toa-review`.
 

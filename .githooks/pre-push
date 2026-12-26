@@ -2,8 +2,8 @@
 set -euo pipefail
 
 while read -r _ _ remote_ref _; do
-  if [ "$remote_ref" = "refs/heads/main" ]; then
-    echo "main에는 직접 푸시하지 않습니다. 브랜치를 푸시하고 PR을 올려 주세요." >&2
+  if [ "$remote_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/dev" ]; then
+    echo "${remote_ref#refs/heads/}에는 직접 푸시하지 않습니다. 작업 브랜치를 푸시하고 dev로 PR을 올려 주세요." >&2
     exit 1
   fi
 done

@@ -1,0 +1,16 @@
+name: main-dev-source
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+permissions: {}
+jobs:
+  main-dev-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require dev from this repository
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO_ID: ${{ github.event.pull_request.head.repo.id }}
+          BASE_REPO_ID: ${{ github.event.pull_request.base.repo.id }}
+        run: test "$HEAD_REF" = dev && test "$HEAD_REPO_ID" = "$BASE_REPO_ID"

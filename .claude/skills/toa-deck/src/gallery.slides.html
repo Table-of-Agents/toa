@@ -1,0 +1,104 @@
+<section class="slide title">
+  <div class="kicker">html-deck · component gallery</div>
+  <h1>컴포넌트 갤러리</h1>
+  <p class="lead">이 파일의 슬라이드를 복사해서 새 덱을 만든다. → 키로 넘기고, ? 로 단축키를 본다.</p>
+  <aside class="notes">레이아웃: <code>.slide.title</code>. 발표자 노트는 <code>aside.notes</code>에 쓰고 N 키로 연다.</aside>
+</section>
+
+<section class="slide section">
+  <div class="kicker">PART 01</div>
+  <h1>레이아웃</h1>
+  <p class="lead">.slide.section — 챕터 구분용</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">.list + .step</div>
+  <h2>한 장에 한 메시지, 단계적으로 공개</h2>
+  <ul class="list">
+    <li class="step">요소에 <code>class="step"</code>을 붙이면 → 키를 누를 때마다 하나씩 나타난다</li>
+    <li class="step">뒤로 가면 마지막에 공개된 것부터 다시 숨는다</li>
+    <li class="step">불릿은 최대 5개, 한 줄 25자 안팎이 읽기 좋다</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">.cols.cols-3 + .card</div>
+  <h2>세 가지 비교</h2>
+  <div class="cols cols-3">
+    <div class="card step"><span class="tag">옵션 A</span><h3>빠르다</h3><p>설정 없이 바로 쓴다. 대신 확장성이 낮다.</p></div>
+    <div class="card step"><span class="tag">옵션 B</span><h3>균형</h3><p>대부분의 팀에 맞는 기본값.</p></div>
+    <div class="card step"><span class="tag">옵션 C</span><h3>유연하다</h3><p>세밀한 제어가 필요할 때. 학습 비용이 있다.</p></div>
+  </div>
+</section>
+
+<section class="slide center">
+  <div class="kicker">.big-number + .count-up</div>
+  <div class="big-number"><span class="count-up" data-to="87" data-suffix="%">0%</span></div>
+  <p class="lead">숫자 하나로 말하는 슬라이드. 슬라이드에 들어올 때 0부터 올라간다.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">.bars (style="--v:값%")</div>
+  <h2>막대 그래프</h2>
+  <div class="bars">
+    <div class="bar"><span>항목 A</span><div class="track"><div class="fill" style="--v:92%"></div></div><span class="val">92</span></div>
+    <div class="bar"><span>항목 B</span><div class="track"><div class="fill" style="--v:64%"></div></div><span class="val">64</span></div>
+    <div class="bar"><span>항목 C</span><div class="track"><div class="fill" style="--v:31%"></div></div><span class="val">31</span></div>
+  </div>
+  <p class="small muted">값은 예시. 실제 덱에서는 출처를 footer-note로 단다.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">.tabs — 클릭해서 전환</div>
+  <h2>같은 자리에서 여러 관점 보기</h2>
+  <div class="tabs">
+    <div class="tab-bar">
+      <button class="on" data-tab="a">Before</button><button data-tab="b">After</button><button data-tab="c">Why</button>
+    </div>
+    <div class="tab-panel on" data-tab="a">
+<pre><span class="k">for</span> user <span class="k">in</span> users:
+    orders = db.<span class="f">query</span>(<span class="s">"SELECT * FROM orders WHERE user_id=?"</span>, user.id)</pre>
+    </div>
+    <div class="tab-panel" data-tab="b">
+<pre><span class="hl">orders = db.<span class="f">query</span>(<span class="s">"SELECT * FROM orders WHERE user_id IN (?)"</span>, ids)</span>
+by_user = <span class="f">group_by</span>(orders, <span class="s">"user_id"</span>)</pre>
+    </div>
+    <div class="tab-panel" data-tab="c"><p class="lead">쿼리 N+1번 → 2번. 반복문 안의 DB 호출을 한 번의 IN 쿼리로 묶었다.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">.flow-wrap .node — 클릭해서 설명</div>
+  <h2>단계를 눌러 보세요</h2>
+  <div class="flow-wrap" style="display:flex;flex-direction:column;gap:48px">
+    <div class="flow">
+      <div class="node" data-detail="사용자가 요청을 보낸다.">요청</div><span class="arrow">→</span>
+      <div class="node" data-detail="서버가 캐시를 먼저 확인한다.">캐시 확인</div><span class="arrow">→</span>
+      <div class="node" data-detail="캐시에 없을 때만 DB를 조회한다.">DB 조회</div><span class="arrow">→</span>
+      <div class="node" data-detail="결과를 캐시에 넣고 응답한다.">응답</div>
+    </div>
+    <div class="node-detail">노드를 클릭하면 여기에 설명이 나온다.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">.reveal — 클릭하면 답 공개</div>
+  <h2>퀴즈로 확인하기</h2>
+  <div class="cols cols-2">
+    <div class="card reveal"><h3>Q. 이 덱 파일은 몇 개인가?</h3><span class="hint">클릭해서 정답 보기</span>
+      <div class="answer"><p>1개. CSS와 JS가 모두 HTML 안에 들어 있다.</p></div></div>
+    <div class="card reveal"><h3>Q. PDF로 만들려면?</h3><span class="hint">클릭해서 정답 보기</span>
+      <div class="answer"><p>P 키 → 인쇄 → PDF로 저장. 슬라이드 1장이 1페이지가 된다.</p></div></div>
+  </div>
+</section>
+
+<section class="slide center">
+  <div class="quote">좋은 슬라이드는 읽는 것이 아니라 보는 것이다.</div>
+  <p class="muted">.quote — 인용·핵심 문장</p>
+</section>
+
+<section class="slide center">
+  <div class="kicker">끝</div>
+  <h1>Q&amp;A</h1>
+  <p class="lead">O 전체보기 · N 노트 · T 색 조합 · Shift+T 디자인 시스템 · P PDF</p>
+</section>

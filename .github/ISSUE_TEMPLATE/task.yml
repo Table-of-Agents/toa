@@ -19,6 +19,11 @@ body:
       value: "- [ ] "
     validations:
       required: true
+  - type: input
+    id: spec
+    attributes:
+      label: 관련 명세
+      description: 동작이 바뀌면 specs/의 파일과 섹션. 예) specs/claim.md 만료. 새 도메인이면 새 파일 이름. 해당 없으면 비워 두세요.
   - type: textarea
     id: out-of-scope
     attributes:

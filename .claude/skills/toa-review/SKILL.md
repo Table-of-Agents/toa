@@ -8,7 +8,7 @@ description: ToA의 변경 사항이나 PR을 버그, 원칙 위반, 정보 노�
 리뷰만 한다. 수정은 사용자가 요청했을 때 한다.
 
 1. `CONTRIBUTING.md`와 `docs/context.md`를 읽는다.
-2. 대상을 정한다. PR 번호가 있으면 `gh pr diff <번호>`를 본다. 없으면 `git fetch origin main`으로 기준을 최신화한 뒤 `git diff $(git merge-base origin/main HEAD)`를 본다. `git status --short`로 추적되지 않은 파일도 확인한다. fetch에 실패하면 기준이 오래됐을 수 있다고 보고에 적는다.
+2. 대상을 정한다. PR 번호가 있으면 `gh pr diff <번호>`를 본다. 없으면 `git fetch origin dev`로 기준을 최신화한 뒤 `git diff $(git merge-base origin/dev HEAD)`를 본다. `git status --short`로 추적되지 않은 파일도 확인한다. fetch에 실패하면 기준이 오래됐을 수 있다고 보고에 적는다.
 3. diff만 보지 말고 바뀐 함수의 호출부와 테스트까지 읽는다.
 4. 다음 순서로 확인한다.
    - **정확성**: 완료 기준 충족, 오류 처리, 경계값, 요청 취소와 시간 제한

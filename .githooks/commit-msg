@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+title=$(grep -vE '^(#|[[:space:]]*$)' "$1" | head -n 1 || true)
+case "$title" in
+  "Merge "* | "Revert "* | "fixup! "* | "squash! "*) exit 0 ;;
+esac
+./scripts/check-title.sh "$title"
+
+# 이슈 번호는 알리기만 한다. 실제 확인은 PR에서 한다.
+branch=$(git symbolic-ref --short -q HEAD || true)
+case "$title" in
+  feat:* | fix:*)
+    if ! printf '%s\n' "$branch" | grep -qE '/[0-9]+-'; then
+      echo "참고: 브랜치 이름에 이슈 번호가 없습니다. PR에는 이슈나 '이슈 없음: 이유'가 필요합니다." >&2
+    fi
+    ;;
+esac

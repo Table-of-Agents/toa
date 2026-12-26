@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$(git symbolic-ref --short -q HEAD || true)" = "main" ]; then
+  echo "main에는 직접 커밋하지 않습니다. 브랜치를 만들어 주세요." >&2
+  echo "예: git switch -c feat/12-quota-report" >&2
+  exit 1
+fi
+./scripts/check-secrets.sh --cached

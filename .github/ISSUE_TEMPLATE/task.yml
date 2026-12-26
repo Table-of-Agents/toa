@@ -1,0 +1,40 @@
+name: 작업
+description: 기능, 개선, 문서, 설정 작업
+body:
+  - type: markdown
+    attributes:
+      value: 공개 레포입니다. 비밀값과 비공개 문서 내용을 적지 마세요.
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목표
+      description: 무엇을 왜 하나요?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 완료 기준
+      description: 실행하거나 눈으로 확인할 수 있게 적어 주세요.
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: 하지 않을 것
+  - type: dropdown
+    id: size
+    attributes:
+      label: 크기
+      options:
+        - S - 작은 수정
+        - M - 한 세션 분량
+        - L - 나눌 수 있는지 먼저 검토
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 참고와 의존성
+      description: 관련 파일, 링크, 먼저 끝나야 하는 이슈

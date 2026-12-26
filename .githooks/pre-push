@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+while read -r _ _ remote_ref _; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "main에는 직접 푸시하지 않습니다. 브랜치를 푸시하고 PR을 올려 주세요." >&2
+    exit 1
+  fi
+done

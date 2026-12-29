@@ -4,7 +4,7 @@
 
 **이동하는 것은 토큰이 아니라 작업입니다.**
 
-> 초기 개발 단계입니다. 현재는 서버 뼈대와 `/healthz`만 있으며, MCP 연동과 인계 기능은 아직 없습니다.
+> 초기 개발 단계입니다. 현재는 서버(`toa-server`)의 상태 확인과 팀원용 CLI(`toa`)의 버전 확인을 지원합니다. MCP 연동과 인계 기능은 아직 없습니다.
 
 ## 원칙
 
@@ -17,17 +17,31 @@
 
 Go 1.27 이상이 필요합니다.
 
+### 서버 (`toa-server`)
+
 ```bash
-go run ./cmd/toa
+go run ./cmd/toa-server
 ```
 
-다른 터미널에서 확인합니다.
+다른 터미널에서 서버 상태를 확인합니다.
 
 ```bash
 curl http://127.0.0.1:8080/healthz
+# {"status":"ok"}
 ```
 
-주소는 환경 변수 `TOA_ADDR`로 바꿉니다(기본값 `127.0.0.1:8080`).
+서버 주소는 환경 변수 `TOA_ADDR`로 바꿉니다(기본값 `127.0.0.1:8080`).
+
+### 팀원용 CLI (`toa`)
+
+서버를 실행하지 않고도 로컬에서 버전을 확인할 수 있습니다.
+
+```bash
+go run ./cmd/toa version
+# toa dev
+```
+
+지원하지 않는 명령을 입력하면 사용법을 표준 오류로 출력하고 0이 아닌 코드로 종료합니다.
 
 ## 개발
 
@@ -37,7 +51,7 @@ curl http://127.0.0.1:8080/healthz
 ./scripts/setup.sh
 ```
 
-비밀값, 포맷, 정적 분석, 테스트, 빌드를 한 번에 확인합니다.
+비밀값, 포맷, 패키지 의존성, 정적 분석, 테스트를 확인하고 `bin/toa-server`와 `bin/toa`를 빌드합니다.
 
 ```bash
 ./scripts/verify.sh
@@ -47,9 +61,13 @@ curl http://127.0.0.1:8080/healthz
 
 ## 구조
 
+두 실행 파일은 하나의 Go 모듈에서 빌드합니다. 서버와 CLI는 서로의 내부 패키지에 의존할 수 없습니다. `verify.sh`는 테스트와 간접 의존성도 검사합니다.
+
 ```text
-cmd/toa/          서버 실행 진입점
+cmd/toa-server/   서버 실행 진입점
+cmd/toa/          팀원용 CLI 실행 진입점
 internal/server/  HTTP 라우팅과 핸들러
+internal/local/   로컬 CLI 명령 처리
 docs/             공개 문서
 specs/            도메인별 동작 명세
 scripts/          설정, 검증, 스킬 동기화

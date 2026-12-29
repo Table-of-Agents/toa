@@ -21,12 +21,28 @@ if [ -n "$unformatted" ]; then
   exit 1
 fi
 
+echo "==> 서버와 로컬 CLI 의존성 검사"
+module=$(go list -m)
+check_deps() {
+  local forbidden="$module/$1"
+  shift
+  # 진입점과 하위 패키지의 테스트, 간접 의존성까지 확인한다.
+  go list -deps -test "$@" | while read -r pkg _; do
+    if [[ "$pkg" == "$forbidden" || "$pkg" == "$forbidden/"* ]]; then
+      echo "허용되지 않은 의존성: $* → $pkg" >&2
+      exit 1
+    fi
+  done
+}
+check_deps internal/local ./cmd/toa-server ./internal/server/...
+check_deps internal/server ./cmd/toa ./internal/local/...
+
 echo "==> go vet"
 go vet ./...
 echo "==> go test"
 go test -race ./...
 echo "==> go build"
-go build -o bin/toa ./cmd/toa
+go build -o bin/ ./cmd/toa-server ./cmd/toa
 
 if [ -z "${CI-}" ] && [ "$(git config core.hooksPath || true)" != ".githooks" ]; then
   echo "참고: git 훅이 꺼져 있습니다. ./scripts/setup.sh를 한 번 실행해 주세요."

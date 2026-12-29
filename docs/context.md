@@ -24,14 +24,25 @@ ToA는 팀원 각자의 AI 에이전트를 MCP로 연결해, 한 사람의 AI �
 
 | 용어 | 뜻 |
 |---|---|
+| `toa-server` | 팀이 함께 사용하는 HTTP 서버 실행 파일 |
+| `toa` | 팀원이 자신의 컴퓨터에서 실행하는 로컬 CLI |
 | 한도 상태 | 에이전트의 사용 가능 정도. `AVAILABLE`, `LOW`, `EXHAUSTED`, `UNKNOWN` |
 | 인계(handoff) | 진행 중인 작업을 다른 팀원의 에이전트로 넘기는 것 |
 | 선점(claim) | 인계된 작업을 한 명이 맡는 것. 만료 시간이 있음 |
 | 체크포인트 | 작업을 이어받는 데 필요한 상태를 정해진 형식으로 요약한 것 |
 
+## 실행과 구조
+
+| 실행 명령 | 동작 | 구현 위치 |
+|---|---|---|
+| `go run ./cmd/toa-server` | HTTP 서버를 시작합니다. 기본 주소는 `127.0.0.1:8080`이며 `GET /healthz`로 상태를 확인합니다. | `internal/server` |
+| `go run ./cmd/toa version` | 서버에 연결하지 않고 로컬 CLI 버전을 출력합니다. | `internal/local` |
+
+두 실행 파일은 하나의 Go 모듈을 사용합니다. `internal/server`와 `internal/local`은 서로 의존하지 않습니다.
+
 ## 기술 방향
 
-- Go 단일 바이너리 서버, 표준 `net/http`
+- 서버는 Go 표준 라이브러리 `net/http`를 사용합니다.
 - 예정: 공식 Go MCP SDK, PostgreSQL, GitHub OAuth, 웹 대시보드
 
 현재 구현된 범위는 [README](../README.md)를 기준으로 판단합니다.

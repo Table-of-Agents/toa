@@ -40,6 +40,13 @@ check_deps internal/server ./cmd/toa ./internal/local/...
 echo "==> go vet"
 go vet ./...
 echo "==> go test"
+if [ -z "${TOA_TEST_DATABASE_URL-}" ]; then
+  if [ -n "${CI-}" ]; then
+    echo "CI에서는 TOA_TEST_DATABASE_URL이 필요합니다." >&2
+    exit 1
+  fi
+  echo "참고: TOA_TEST_DATABASE_URL이 없어 DB 테스트를 건너뜁니다. README의 'DB 테스트'를 참고하세요."
+fi
 go test -race ./...
 echo "==> go build"
 go build -o bin/ ./cmd/toa-server ./cmd/toa

@@ -16,6 +16,22 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: toa
+          POSTGRES_PASSWORD: toa-ci-only
+          POSTGRES_DB: toa
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U toa -d toa"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      TOA_TEST_DATABASE_URL: postgres://toa:toa-ci-only@localhost:5432/toa?sslmode=disable
     steps:
       - uses: actions/checkout@v7
         with:

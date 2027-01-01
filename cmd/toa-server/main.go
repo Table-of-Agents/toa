@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/Table-of-Agents/toa/internal/server"
+	"github.com/Table-of-Agents/toa/internal/server/db"
 )
 
 func main() {
@@ -24,6 +25,21 @@ func main() {
 func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+
+	dbURL := os.Getenv("TOA_DATABASE_URL")
+	if dbURL == "" {
+		return errors.New("TOA_DATABASE_URL is not set")
+	}
+	pool, err := db.Open(ctx, dbURL)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	applied, err := db.Migrate(ctx, pool, db.Migrations)
+	if err != nil {
+		return err
+	}
+	slog.Info("database ready", "migrations_applied", applied)
 
 	addr := os.Getenv("TOA_ADDR")
 	if addr == "" {

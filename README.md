@@ -4,7 +4,7 @@
 
 **이동하는 것은 토큰이 아니라 작업입니다.**
 
-> 초기 개발 단계입니다. 현재는 서버(`toa-server`)의 상태 확인과 팀원용 CLI(`toa`)의 버전 확인을 지원합니다. MCP 연동과 인계 기능은 아직 없습니다.
+> 초기 개발 단계입니다. 현재는 서버(`toa-server`)의 DB 연결과 상태 확인, 팀원용 CLI(`toa`)의 버전 확인을 지원합니다. MCP 연동과 인계 기능은 아직 없습니다.
 
 ## 원칙
 
@@ -15,13 +15,25 @@
 
 ## 실행
 
-Go 1.27 이상이 필요합니다.
+Go 1.27 이상과, 서버를 실행하려면 Docker(Compose 포함)가 필요합니다.
 
 ### 서버 (`toa-server`)
 
+환경 변수 파일을 만들고 로컬 PostgreSQL을 띄웁니다. 데이터는 Docker 볼륨에 남아 컨테이너를 껐다 켜도 유지됩니다.
+
 ```bash
+cp .env.example .env
+docker compose up -d --wait
+```
+
+`.env`의 환경 변수를 불러와 서버를 실행합니다.
+
+```bash
+set -a; . ./.env; set +a
 go run ./cmd/toa-server
 ```
+
+서버는 시작할 때 `TOA_DATABASE_URL`의 DB에 연결하고, 아직 적용하지 않은 마이그레이션(`internal/server/db/migrations/`)을 적용한 뒤 요청을 받습니다. 주소가 없거나 연결할 수 없거나 마이그레이션이 실패하면 이유를 출력하고 종료합니다.
 
 다른 터미널에서 서버 상태를 확인합니다.
 
@@ -57,6 +69,18 @@ go run ./cmd/toa version
 ./scripts/verify.sh
 ```
 
+### DB 테스트
+
+`TOA_TEST_DATABASE_URL`이 있으면 DB 테스트가 실제 PostgreSQL에서 실행됩니다. 없으면 로컬에서는 건너뛰었다고 알리고, CI에서는 실패합니다. 테스트는 매번 임시 스키마를 만들어 쓰고 지우므로 개발용 DB의 데이터는 지워지지 않습니다.
+
+```bash
+docker compose up -d --wait
+set -a; . ./.env; set +a
+./scripts/verify.sh
+```
+
+DB를 끄려면 `docker compose down`, 데이터까지 지우려면 `docker compose down -v`를 실행합니다.
+
 작업 전에 [팀 그라운드 규칙](CONTRIBUTING.md)을 읽어 주세요. AI 에이전트는 [AGENTS.md](AGENTS.md)에서 시작합니다.
 
 ## 구조
@@ -67,6 +91,7 @@ go run ./cmd/toa version
 cmd/toa-server/   서버 실행 진입점
 cmd/toa/          팀원용 CLI 실행 진입점
 internal/server/  HTTP 라우팅과 핸들러
+internal/server/db/  PostgreSQL 연결과 마이그레이션
 internal/local/   로컬 CLI 명령 처리
 docs/             공개 문서
 specs/            도메인별 동작 명세
